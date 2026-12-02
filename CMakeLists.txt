@@ -204,7 +204,11 @@ if(WIN32)
     )
 elseif(UNIX)
     target_include_directories(QcDevice PRIVATE ${LIBUSB_INCLUDE_DIRS})
-    target_link_libraries(QcDevice PRIVATE ${LIBUSB_LIBRARIES})
+    # QcDevice is the only code that calls udev_*/uuid_*/libusb_*, so these are
+    # its own deps. Declaring them here makes consumers link them *after*
+    # QcDevice, which --as-needed requires to emit a DT_NEEDED for libudev in
+    # the shared SDK.
+    target_link_libraries(QcDevice PRIVATE ${LIBUSB_LIBRARIES} ${UDEV_LIBRARY} ${UUID_LIBRARY})
     target_compile_options(QcDevice PRIVATE -fPIC -fpermissive -Wno-narrowing -Wno-write-strings)
     target_compile_definitions(QcDevice PRIVATE TOOLS_TARGET_LINUX)
 endif()
@@ -254,13 +258,12 @@ function(configure_crashcollection_target target)
             target_compile_options(${target} PRIVATE -fPIC -fpermissive)
         endif()
         target_compile_definitions(${target} PRIVATE TOOLS_TARGET_LINUX)
+        # udev/uuid/libusb come transitively from QcDevice (after it on the link
+        # line). Re-listing them here would, under CMake keep-first dedup, pin
+        # them before QcDevice and drop libudev from the shared SDK under
+        # --as-needed (missing DT_NEEDED -> unresolved udev_* symbols).
         target_link_libraries(${target} PUBLIC
-            ${LIBUSB_LIBRARIES}
-            ${UDEV_LIBRARY}
-            ${UUID_LIBRARY}
             pthread
-            uuid
-            udev
             kLogger
         )
         target_include_directories(${target} PRIVATE ${LIBUSB_INCLUDE_DIRS})
@@ -296,6 +299,12 @@ if(WIN32)
     )
 elseif(UNIX)
     target_link_libraries(CrashCollectionLibShared PRIVATE dl)
+    # Fail the link on any unresolved symbol so a missing runtime dependency
+    # (such as libudev) can never ship undetected. Skipped for Debug/ASan,
+    # whose runtime symbols resolve at load time.
+    if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
+        string(APPEND CMAKE_SHARED_LINKER_FLAGS " -Wl,-z,defs")
+    endif()
 endif()
 set_target_properties(CrashCollectionLibShared PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${QMDC_DLL_OUTPUT_DIRECTORY}"

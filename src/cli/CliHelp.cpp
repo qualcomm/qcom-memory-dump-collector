@@ -187,7 +187,7 @@ void CliHelp::showExamples() {
 
 void CliHelp::showNotes() {
     CFLOG_INFO("NOTES:", true);
-    CFLOG_INFO("  - Options are insensitive", true);
+    CFLOG_INFO("  - Option names are case-sensitive and must be lowercase (e.g. --devices, not --DEVICES)", true);
     CFLOG_INFO("  - Boolean values: TRUE/FALSE, 1/0, YES/NO (case-insensitive)", true);
     CFLOG_INFO("  - Use --devices first to get device IDs", true);
     CFLOG_INFO("  - Use --verbose for detailed operation logs", true);

@@ -91,8 +91,6 @@ public:
                         }
 
                         uint64_t nBytes = std::min<uint64_t>(m_dataLeftReceive, pBuffer->size() - offset);
-                        m_dataLeftReceive -= nBytes;
-                        offset += nBytes;
 
                         {
                            std::lock_guard<std::recursive_mutex> lock(m_pParent->m_mutex);
@@ -124,6 +122,8 @@ public:
                            }
                            m_pParent->m_rxDataEvent.signal();
                         }
+                        offset += nBytes;
+                        m_dataLeftReceive -= nBytes;
                      }
                      else
                      {

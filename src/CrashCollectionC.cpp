@@ -220,7 +220,6 @@ int32_t qmdc_crash_collection_collect(QmdcCrashCollectionHandle handle, const ch
       QC::MemoryDumpOptions options{std::string(output_path)};
       result = handle->collection->collectMemoryDumpWithOptions(options);
       if(result.errorCode == QC::ErrorCode::DEVICE_NO_ERROR) result = handle->collection->resetDevice(0);
-      QC::DeviceDiscovery::stopMonitoring();
       handle->collection->destroyService();
       handle->initialized = false;
       if(result.errorCode != QC::ErrorCode::DEVICE_NO_ERROR)
@@ -236,7 +235,6 @@ int32_t qmdc_crash_collection_collect(QmdcCrashCollectionHandle handle, const ch
    {
       if(handle->initialized)
       {
-         TOOLS_IGNORE_EXCEPTIONS(QC::DeviceDiscovery::stopMonitoring());
          TOOLS_IGNORE_EXCEPTIONS(handle->collection->destroyService());
          handle->initialized = false;
       }
@@ -246,7 +244,6 @@ int32_t qmdc_crash_collection_collect(QmdcCrashCollectionHandle handle, const ch
    {
       if(handle->initialized)
       {
-         TOOLS_IGNORE_EXCEPTIONS(QC::DeviceDiscovery::stopMonitoring());
          TOOLS_IGNORE_EXCEPTIONS(handle->collection->destroyService());
          handle->initialized = false;
       }

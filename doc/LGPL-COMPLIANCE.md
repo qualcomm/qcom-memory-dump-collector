@@ -55,7 +55,7 @@ with a modified version without rebuilding qmdc.
 | Obligation | How qmdc handles it |
 |---|---|
 | A. Prominent notice | `README.md` has a "Third-party components" section pointing at `THIRD_PARTY_NOTICES.md`. Every binary release (GitHub Releases asset) must include both files. |
-| B. LGPL text | `LICENSES/libusb-1.0-LGPL-2.1.txt` is in the repo and must be bundled into every binary release. |
+| B. LGPL text | The libusb v1.0.27 `COPYING` file is available from the [upstream source](https://github.com/libusb/libusb/blob/v1.0.27/COPYING) and must be bundled into every binary release. |
 | C. libusb source access | `THIRD_PARTY_NOTICES.md` gives the exact libusb release tag. The version is unmodified, so the upstream tag URL satisfies §6 §4. If qmdc ever patches libusb, those patches must be placed under `src/qds/libusb/patches/` and the notice file updated. |
 | D. Relink ability (§6(b)) | Auto-satisfied via dynamic linking: the user can replace `libusb-1.0.dll` (Windows) or `libusb-1.0.so` (Linux) with a modified version without relinking qmdc. |
 | E. No obstruction | qmdc does not check any signature/hash of `libusb-1.0.dll` / `libusb-1.0.so` at runtime. |
@@ -70,7 +70,7 @@ Every release artifact (installer, zip, tarball) must contain:
 ├── LICENSE.txt                         (qmdc's own BSD-3-Clause-Clear)
 ├── THIRD_PARTY_NOTICES.md
 └── LICENSES/
-    └── libusb-1.0-LGPL-2.1.txt
+    └── LGPL-2.1.txt (copied from the upstream libusb COPYING file)
 ```
 
 Since qmdc now dynamically links libusb, releases that ship
@@ -147,8 +147,8 @@ means:
 
 - Bumping the vendored libusb version
   - Update the tag / URL in `THIRD_PARTY_NOTICES.md`.
-  - Re-fetch the upstream `COPYING` and replace
-    `LICENSES/libusb-1.0-LGPL-2.1.txt` with the new verbatim copy.
+  - Re-fetch the upstream `COPYING` and use the new verbatim copy
+    in binary release bundles.
   - Update any release-notes boilerplate that quotes the version.
 - Applying a local patch to libusb
   - Put the patch under `src/qds/libusb/patches/NNNN-<description>.patch`.
