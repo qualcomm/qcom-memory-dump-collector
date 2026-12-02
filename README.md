@@ -192,7 +192,7 @@ Qualcomm memory dump collector is licensed under the [BSD-3-Clause-Clear License
 
 qmdc incorporates third-party libraries under their own licenses. In particular it dynamically links **libusb-1.0** (<https://libusb.info>), which is licensed under the **GNU Lesser General Public License v2.1 or later** (LGPL-2.1-or-later).
 
-- A verbatim copy of the LGPL-2.1 license text is at [`LICENSES/libusb-1.0-LGPL-2.1.txt`](LICENSES/libusb-1.0-LGPL-2.1.txt).
+- The LGPL-2.1 license text is available in the libusb v1.0.27 [`COPYING` file](https://github.com/libusb/libusb/blob/v1.0.27/COPYING).
 - A full inventory of third-party components and their licenses is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - Guidance on how qmdc itself complies with LGPL §6 and what downstream redistributors of `qmdc` binaries must do is in [`doc/LGPL-COMPLIANCE.md`](doc/LGPL-COMPLIANCE.md).
 

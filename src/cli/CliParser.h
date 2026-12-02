@@ -16,7 +16,7 @@ namespace CLI {
  * 
  * Parses command-line arguments with support for:
  * - Single dash (-) and double dash (--) prefixes
- * - Case-insensitive option names
+ * - Case-sensitive option names
  * - Multi-pass parsing for dependency resolution
  */
 #define CLI_ARGUMENT std::pair<std::string, std::string>
@@ -37,10 +37,10 @@ private:
     /**
      * @brief Extract option name from argument
      * 
-     * Removes leading dashes and converts to uppercase for case-insensitive matching
-     * 
+     * Removes leading dashes; the option name is matched case-sensitively
+     *
      * @param arg Command-line argument
-     * @return Normalized option name (uppercase, no dashes)
+     * @return Option name and value (name without dashes, case preserved)
      */
     static CLI_ARGUMENT extractOption(const std::string& arg);
 

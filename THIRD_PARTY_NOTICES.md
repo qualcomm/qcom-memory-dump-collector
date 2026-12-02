@@ -7,8 +7,7 @@ component is covered by its own license; those licenses remain in
 effect for the respective component and do **not** apply to
 `qmdc`'s own source code.
 
-Copies of the referenced licenses are in the [`LICENSES/`](LICENSES/)
-folder.
+License texts are available from the upstream sources listed below.
 
 ---
 
@@ -21,7 +20,7 @@ folder.
 - Modifications    : none (the upstream release is used unmodified)
 - License          : **GNU Lesser General Public License v2.1 or later**
                      (LGPL-2.1-or-later). See
-                     [`LICENSES/libusb-1.0-LGPL-2.1.txt`](LICENSES/libusb-1.0-LGPL-2.1.txt).
+                     libusb v1.0.27's upstream [`COPYING`](https://github.com/libusb/libusb/blob/v1.0.27/COPYING) file.
 - Link mode        : `qmdc` currently links libusb **dynamically**
                      (`libusb-1.0.dll` on Windows, `libusb-1.0.so` on
                      Linux). See
@@ -81,7 +80,7 @@ folder.
    `LICENSES/<name>-<SPDX-id>.txt`.
 2. Add an entry to this file with: name, upstream URL, version,
    license SPDX identifier, link mode (static / dynamic), and a
-   pointer to the license copy.
+   pointer to the license text.
 3. If the new component is under a copyleft license (LGPL, GPL,
    MPL, …), add the corresponding §6 / source-availability
    treatment to `doc/LGPL-COMPLIANCE.md`.

@@ -1,5 +1,19 @@
 # QMDC Release Notes
 
+## v1.3.2
+
+### Bug Fixes
+
+- Fix Sahara receive buffer handling to prevent out-of-bounds access while processing payloads.
+- Keep global device monitoring active after C API crash collection completes or fails.
+- Fix Linux shared SDK dependency linking so `libudev` is included at runtime.
+
+### Improvements
+
+- Clarify in CLI help that option names are case-sensitive and must be lowercase.
+
+---
+
 ## v1.3.1
 
 ### Features
